@@ -1,239 +1,322 @@
 <!DOCTYPE html>
-<html lang="es">
-
+<html lang="es-AR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Carpintería Minin - Inicio</title>
-  <link rel="stylesheet" href="styles/index.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-</head>
+  <title>Muebles a medida en zona norte | Carpintería Minin</title>
+  <meta name="description" content="Placares, cocinas, vestidores y racks a medida en Vicente López, Florida, Munro y San Isidro. Presupuesto sin cargo y garantía de 6 meses." />
+  <meta name="keywords" content="muebles a medida zona norte, carpintero Florida Oeste, carpintería Vicente López, placard a medida, vestidor a medida, mueble de cocina a medida, rack de TV a medida, biblioteca a medida, revestimiento de machimbre" />
+  <meta property="og:title" content="Carpintería Minin | Muebles a medida en zona norte" />
+  <meta property="og:description" content="Medimos, diseñamos con vos y fabricamos en nuestro taller. Te mandamos fotos de tu mueble en cada etapa." />
+  <meta property="og:image" content="images/web/mesa.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#2F3E34" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    "name": "Carpintería Minin",
+    "description": "Carpintería de muebles a medida en zona norte: placares, vestidores, cocinas, racks, bibliotecas, escritorios y revestimientos.",
+    "telephone": "+54 9 11 3324-2577",
+    "url": "https://atelier-tech-001.github.io/carpinteria-minin/",
+    "sameAs": ["https://www.instagram.com/carpinteria.minin/"],
+    "areaServed": ["Vicente López", "Florida", "Florida Oeste", "Munro", "Carapachay", "Villa Martelli", "Olivos", "La Lucila", "San Isidro", "Boulogne", "Villa Adelina", "Martínez"],
+    "openingHours": ["Mo-Fr 09:00-18:00", "Sa 09:00-13:00"],
+    "paymentAccepted": "Efectivo, transferencia"
+  }
+  </script>
+  <style>
+    :root {
+      --madera: #B07A4A;
+      --madera-osc: #8A5A31;
+      --verde: #2F3E34;
+      --crema: #F4EDE2;
+      --texto: #2B2B2B;
+      --gris: #6B6B6B;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--texto); line-height: 1.6; background: #fff; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    .wrap { width: 92%; max-width: 1120px; margin: 0 auto; }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; color: var(--verde); }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin-bottom: .6rem; }
+    .lead { color: var(--gris); font-size: 1.1rem; max-width: 640px; margin-bottom: 2.2rem; }
+    section { padding: 80px 0; }
+    .btn { display: inline-flex; align-items: center; gap: .5rem; background: var(--madera); color: #fff; text-decoration: none; padding: 14px 26px; border-radius: 6px; font-weight: 600; transition: background .2s, transform .2s; }
+    .btn:hover { background: var(--madera-osc); transform: translateY(-2px); }
+    .btn svg { width: 20px; height: 20px; fill: currentColor; }
 
+    /* Navegación */
+    nav { position: fixed; inset: 0 0 auto 0; z-index: 50; background: rgba(47, 62, 52, .95); backdrop-filter: blur(8px); }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .marca { color: var(--crema); text-decoration: none; font-family: Georgia, serif; font-size: 1.4rem; letter-spacing: .12em; }
+    .marca small { display: block; font-family: system-ui, sans-serif; font-size: .62rem; letter-spacing: .25em; color: var(--madera); margin-top: -4px; }
+    nav ul { display: flex; gap: 1.6rem; list-style: none; }
+    nav ul a { color: var(--crema); text-decoration: none; font-size: .95rem; }
+    nav ul a:hover { color: var(--madera); }
+    @media (max-width: 760px) { nav ul { display: none; } }
+
+    /* Portada */
+    .hero { min-height: 92vh; display: flex; align-items: center; padding-top: 64px; color: #fff;
+      background: linear-gradient(rgba(20, 28, 22, .62), rgba(20, 28, 22, .62)), url("images/web/mesa.jpg") center 55% / cover no-repeat; }
+    .hero h1 { color: #fff; font-size: clamp(2.2rem, 6vw, 3.8rem); max-width: 760px; margin-bottom: 1rem; }
+    .hero p { font-size: 1.2rem; max-width: 600px; margin-bottom: 2rem; color: #F1ECE4; }
+    .hero .chips { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.8rem; }
+    .hero .chips span { border: 1px solid rgba(255,255,255,.45); border-radius: 30px; padding: 6px 14px; font-size: .9rem; }
+
+    /* Qué hacemos */
+    .servicios { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .servicio { background: var(--crema); border-radius: 10px; padding: 1.4rem; }
+    .servicio h3 { font-size: 1.15rem; margin-bottom: .3rem; }
+    .servicio p { color: var(--gris); font-size: .95rem; }
+    .materiales { margin-top: 1.6rem; color: var(--gris); }
+
+    /* Cómo trabajamos */
+    .proceso { background: var(--verde); color: var(--crema); }
+    .proceso h2 { color: var(--crema); }
+    .proceso .lead { color: #CFC8BC; }
+    .pasos { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1.2rem; counter-reset: paso; list-style: none; }
+    .pasos li { counter-increment: paso; border-top: 2px solid var(--madera); padding-top: 1rem; }
+    .pasos li::before { content: counter(paso, decimal-leading-zero); font-family: Georgia, serif; font-size: 2rem; color: var(--madera); display: block; }
+    .pasos strong { display: block; margin-bottom: .2rem; }
+    .pasos span { color: #CFC8BC; font-size: .95rem; }
+
+    /* Garantía */
+    .garantia-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
+    .compromiso { border: 1px solid #E5DCCD; border-radius: 10px; padding: 1.6rem; }
+    .compromiso .num { font-family: Georgia, serif; font-size: 2.6rem; color: var(--madera); line-height: 1; }
+    .compromiso h3 { margin: .5rem 0; font-size: 1.2rem; }
+    .compromiso p { color: var(--gris); font-size: .95rem; }
+
+    /* Trabajos */
+    .trabajos { background: var(--crema); }
+    .filtros { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.6rem; }
+    .filtros button { border: 1px solid var(--madera); background: transparent; color: var(--madera-osc); padding: 7px 16px; border-radius: 30px; cursor: pointer; font: inherit; font-size: .9rem; }
+    .filtros button.activo { background: var(--madera); color: #fff; }
+    .galeria { columns: 3 260px; column-gap: 12px; }
+    .galeria figure { break-inside: avoid; margin-bottom: 12px; position: relative; cursor: zoom-in; border-radius: 8px; overflow: hidden; }
+    .galeria figure img { width: 100%; transition: transform .4s; }
+    .galeria figure:hover img { transform: scale(1.03); }
+    .galeria figcaption { position: absolute; inset: auto 0 0 0; padding: 24px 12px 10px; color: #fff; font-size: .9rem; background: linear-gradient(transparent, rgba(0,0,0,.65)); }
+    .galeria figure.oculto { display: none; }
+    .visor { position: fixed; inset: 0; background: rgba(0,0,0,.9); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+    .visor.abierto { display: flex; }
+    .visor img { max-height: 90vh; border-radius: 6px; }
+    .visor button { position: absolute; top: 16px; right: 20px; background: none; border: 0; color: #fff; font-size: 2.2rem; cursor: pointer; }
+
+    /* Quién */
+    .quien { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+    .quien img { border-radius: 10px; aspect-ratio: 4/5; object-fit: cover; }
+    .quien p { color: var(--gris); margin-bottom: 1rem; }
+    @media (max-width: 760px) { .quien { grid-template-columns: 1fr; } }
+
+    /* Zona */
+    .zona { background: var(--verde); color: var(--crema); }
+    .zona h2 { color: var(--crema); }
+    .localidades { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; }
+    .localidades li { background: rgba(255,255,255,.08); border-radius: 30px; padding: 6px 14px; font-size: .95rem; }
+
+    /* Preguntas */
+    details { border-bottom: 1px solid #E5DCCD; padding: 1rem 0; }
+    summary { cursor: pointer; font-weight: 600; font-size: 1.05rem; color: var(--verde); }
+    details p { color: var(--gris); margin-top: .6rem; }
+
+    /* Contacto */
+    .contacto { background: var(--crema); text-align: center; }
+    .contacto .lead { margin: 0 auto 2rem; }
+    .datos { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem; margin-top: 2rem; color: var(--gris); }
+    footer { background: var(--verde); color: #CFC8BC; text-align: center; padding: 24px 0; font-size: .9rem; }
+
+    .wa-flotante { position: fixed; right: 18px; bottom: 18px; width: 58px; height: 58px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(0,0,0,.25); z-index: 60; }
+    .wa-flotante svg { width: 32px; height: 32px; fill: #fff; }
+  </style>
+</head>
 <body>
-  <!-- Navegación Traslúcida -->
-  <nav class="navbar">
-    <div class="container">
-      <div class="logo">
-        <a class="navbar-brand" href="index.html">
-          <img src="images/LogoGrande-Photoroom.png" alt="Logo">
-        </a>
-      </div>
-      <div class="menu-toggle">
-        <i class="fas fa-bars"></i>
-      </div>
-      <ul class="nav-menu">
-        <li><a href="index.html">Inicio</a></li>
-        <li><a href="proyectos.html">Clientes</a></li>
-        <li><a href="https://www.instagram.com/carpinteria.ch2v?igsh=cWMwdW8xMHd1OXMw" target="_blank">Productos</a>
-        </li>
+
+  <nav>
+    <div class="wrap">
+      <a class="marca" href="#inicio">MININ<small>CARPINTERÍA</small></a>
+      <ul>
+        <li><a href="#servicios">Qué hacemos</a></li>
+        <li><a href="#garantia">Garantía</a></li>
+        <li><a href="#trabajos">Trabajos</a></li>
+        <li><a href="#preguntas">Preguntas</a></li>
         <li><a href="#contacto">Contacto</a></li>
       </ul>
     </div>
   </nav>
 
-  <!-- Carrusel de Imágenes -->
-  <section class="carousel-section">
-    <div class="carousel">
-      <div class="carousel-inner">
-        <div class="carousel-item active">
-          <img src="images/Rabieta.jpeg" alt="Carpintería artesanal" />
-          <div class="carousel-caption">
-            <h2>Rabieta Pilar</h2>
-            <a href="clientes/rabieta.html" target="_blank" class="btn">Ver Más</a>
-          </div>
-        </div>
-        <div class="carousel-item">
-          <img src="images/LasaiguesA.jpeg" alt="Muebles personalizados" />
-          <div class="carousel-caption">
-            <h2>Lasaigues Padel San Isidro</h2>
-            <a href="clientes/lasaigues.html" target="_blank" class="btn">Ver Más</a>
-          </div>
-        </div>
-        <div class="carousel-item">
-          <img src="images/vajilleroA.jpeg" alt="Diseños exclusivos" />
-          <div class="carousel-caption">
-            <h2>Parrilla Roca</h2>
-            <a href="clientes/vajilleroparrilla.html" target="_blank" class="btn">Ver Más</a>
-          </div>
-        </div>
+  <header class="hero" id="inicio">
+    <div class="wrap">
+      <h1>Muebles a medida para tu casa, en zona norte.</h1>
+      <p>Medimos, diseñamos con vos y fabricamos en nuestro taller. Te mandamos fotos de tu mueble en cada etapa.</p>
+      <a class="btn wa-link" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.3 1.1 1.2-4.2-.3-.4c-1-1.6-1.5-3.5-1.5-5.4C5.4 9.8 10.2 5.1 16 5.1s10.6 4.7 10.6 10.5S21.8 26.1 16 26.1zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.4c.2.2 2.4 3.6 5.7 5 2.8 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+        Pedí tu presupuesto sin cargo
+      </a>
+      <div class="chips">
+        <span>Garantía de 6 meses</span>
+        <span>Seguimiento con fotos</span>
+        <span>Melamina · MDF · Madera maciza</span>
       </div>
-      <button class="carousel-control prev">&#10094;</button>
-      <button class="carousel-control next">&#10095;</button>
+    </div>
+  </header>
+
+  <section id="servicios">
+    <div class="wrap">
+      <h2>Qué hacemos</h2>
+      <p class="lead">No vendemos muebles de catálogo: cada trabajo se diseña y se fabrica para tu espacio, tu uso y tu presupuesto.</p>
+      <div class="servicios">
+        <div class="servicio"><h3>Placares y vestidores</h3><p>Interiores pensados para lo que guardás, con cajones, barrales y estantes donde los necesitás.</p></div>
+        <div class="servicio"><h3>Cocinas y bajo mesadas</h3><p>Bajo mesadas, alacenas e islas que aprovechan cada centímetro.</p></div>
+        <div class="servicio"><h3>Racks y muebles de TV</h3><p>Muebles de living que ordenan cables, equipos y guardado.</p></div>
+        <div class="servicio"><h3>Bibliotecas y escritorios</h3><p>Espacios de trabajo y estudio hechos a la medida de tu casa.</p></div>
+        <div class="servicio"><h3>Vanitorys y lavaderos</h3><p>Muebles resistentes a la humedad para baño y lavadero.</p></div>
+        <div class="servicio"><h3>Revestimientos y machimbre</h3><p>Paredes, cielorrasos y frentes en madera, interior y exterior.</p></div>
+      </div>
+      <p class="materiales">También equipamos comercios, locales gastronómicos y proyectos de estudios de arquitectura e inmobiliarias. Trabajamos en melamina, MDF laqueado y madera maciza.</p>
     </div>
   </section>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="hero-container">
-      <div class="hero-content">
-        <h1 class="hero-title">Somos artesanos del espacio.</h1>
-        <p class="hero-description">
-          Creamos muebles únicos y de alta calidad que transforman espacios.
-          Con más de 10 años de experiencia, somos especialistas en
-          carpintería fina y diseño personalizado.
-        </p>
+  <section class="proceso" id="como">
+    <div class="wrap">
+      <h2>Cómo trabajamos</h2>
+      <p class="lead">Simple y sin sorpresas, de la primera foto a la instalación.</p>
+      <ol class="pasos">
+        <li><strong>Nos escribís</strong><span>Mandanos por WhatsApp una foto del espacio y qué necesitás.</span></li>
+        <li><strong>Vamos a medir</strong><span>Coordinamos una visita en tu casa o en la obra.</span></li>
+        <li><strong>Diseño y presupuesto</strong><span>Te pasamos el diseño, los materiales y el precio.</span></li>
+        <li><strong>Fabricamos</strong><span>Te mandamos fotos de tu mueble en cada etapa del taller.</span></li>
+        <li><strong>Instalamos</strong><span>Lo colocamos, dejamos todo limpio y te entregamos la Ficha Minin.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="garantia">
+    <div class="wrap">
+      <h2>Garantía Minin</h2>
+      <p class="lead">Tres compromisos que cumplimos en cada trabajo.</p>
+      <div class="garantia-grid">
+        <div class="compromiso"><div class="num">6</div><h3>Meses de garantía</h3><p>En fabricación e instalación. Si una puerta se descuelga, un cajón se traba o algo se descuadra, volvemos y lo ajustamos sin cargo. Los herrajes tienen la garantía de su fabricante.</p></div>
+        <div class="compromiso"><div class="num">📷</div><h3>Ves tu mueble mientras se hace</h3><p>Te mandamos fotos por WhatsApp del corte, el armado y la instalación. Si sos arquitecto o inmobiliaria, seguís la obra sin pasar por el taller.</p></div>
+        <div class="compromiso"><div class="num">📄</div><h3>Ficha Minin</h3><p>Al terminar te dejamos una hoja con el diseño de tu mueble, los materiales y herrajes, el peso máximo por estante y cajón, y cómo cuidarlo.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- Sección de Galería -->
-  <section id="clientes" class="gallery-section">
-
-    <div class="container">
-      <h2 class="section-title">Nuestros Clientes</h2>
-      <div class="gallery">
-
-        <div class="gallery-item">
-          <a href="clientes/rabieta.html">
-            <img src="images/RabietaA.jpg" alt="Rabieta" loading="lazy" />
-            <div class="overlay">
-              <h3>Rabieta Pilar</h3>
-            </div>
-          </a>
-        </div>
-
-        <div class="gallery-item">
-          <a href="clientes/lasaigues.html">
-            <img src="images/LasaiguesA.jpeg" alt="Lasaigues" loading="lazy" />
-            <div class="overlay">
-              <h3>Lasaigues Padel San Isidro</h3>
-            </div>
-          </a>
-        </div>
-
-        <div class="gallery-item">
-          <a href="clientes/vajilleroparrilla.html">
-            <img src="images/vajilleroA.jpeg" alt="Parrilla Roca" loading="lazy" />
-            <div class="overlay">
-              <h3>Parrilla Roca</h3>
-            </div>
-          </a>
-        </div>
-
-        <div class="gallery-item">
-          <a href="clientes/machimbre.html">
-            <img src="images/machimbreA.jpeg" alt="Lasaigues" loading="lazy" />
-            <div class="overlay">
-              <h3>Cliente Particular</h3>
-            </div>
-          </a>
-        </div>
-
-        <div class="gallery-item">
-          <a href="clientes/ruka.html">
-            <img src="images/rukaA.jpeg" alt="Lasaigues" loading="lazy" />
-            <div class="overlay">
-              <h3>Cervecería Ruka</h3>
-            </div>
-          </a>
-        </div>
-
-        <div class="gallery-item">
-          <a href="clientes/countrysm.html">
-            <img src="images/CountrySMA.jpeg" alt="Lasaigues" loading="lazy" />
-            <div class="overlay">
-              <h3>Country San Martin</h3>
-            </div>
-          </a>
-        </div>
-
+  <section class="trabajos" id="trabajos">
+    <div class="wrap">
+      <h2>Trabajos</h2>
+      <p class="lead">Algunos muebles que salieron del taller.</p>
+      <div class="filtros">
+        <button class="activo" data-f="todos">Todos</button>
+        <button data-f="cocina">Cocinas</button>
+        <button data-f="guardado">Guardado y living</button>
+        <button data-f="mesas">Mesas y escritorios</button>
+        <button data-f="revestimiento">Revestimientos</button>
+        <button data-f="comercial">Comercios</button>
+      </div>
+      <div class="galeria">
+        <figure data-c="guardado"><img loading="lazy" src="images/web/cafe2.jpg" alt="Rincón de café con estantes de madera y guardado blanco"><figcaption>Rincón de café integrado</figcaption></figure>
+        <figure data-c="cocina"><img loading="lazy" src="images/web/CountrySM1.jpg" alt="Cocina a medida con isla en melamina blanca"><figcaption>Cocina con isla</figcaption></figure>
+        <figure data-c="mesas"><img loading="lazy" src="images/web/mesa.jpg" alt="Mesa de comedor de madera maciza a medida"><figcaption>Mesa de comedor en madera maciza</figcaption></figure>
+        <figure data-c="revestimiento"><img loading="lazy" src="images/web/clienteZelaya1.jpg" alt="Revestimiento exterior de madera quemada y madera natural"><figcaption>Revestimiento en madera quemada</figcaption></figure>
+        <figure data-c="guardado"><img loading="lazy" src="images/web/placard.jpg" alt="Biblioteca y placard de madera a medida"><figcaption>Biblioteca y guardado en madera</figcaption></figure>
+        <figure data-c="cocina"><img loading="lazy" src="images/web/CountrySM2.jpg" alt="Bajo mesada de cocina a medida"><figcaption>Bajo mesada y alacenas</figcaption></figure>
+        <figure data-c="mesas"><img loading="lazy" src="images/web/escritorio.jpg" alt="Escritorio de madera a medida"><figcaption>Escritorio para home office</figcaption></figure>
+        <figure data-c="revestimiento"><img loading="lazy" src="images/web/machimbre1.jpg" alt="Estructura y cielorraso de madera"><figcaption>Estructura y cielorraso de madera</figcaption></figure>
+        <figure data-c="comercial"><img loading="lazy" src="images/web/vajillero1.jpg" alt="Vajillero de madera para local gastronómico"><figcaption>Vajillero para local gastronómico</figcaption></figure>
+        <figure data-c="guardado"><img loading="lazy" src="images/web/cafe3.jpg" alt="Columna de guardado con estantes de madera"><figcaption>Columna de guardado y estantes</figcaption></figure>
+        <figure data-c="cocina"><img loading="lazy" src="images/web/CountrySM4.jpg" alt="Cocina blanca a medida"><figcaption>Cocina en melamina blanca</figcaption></figure>
+        <figure data-c="revestimiento"><img loading="lazy" src="images/web/machimbre2.jpg" alt="Frente revestido en madera"><figcaption>Frente revestido en madera</figcaption></figure>
+        <figure data-c="comercial"><img loading="lazy" src="images/web/vajillero3.jpg" alt="Mueble de guardado de madera para comercio"><figcaption>Mueble de guardado para comercio</figcaption></figure>
+        <figure data-c="revestimiento"><img loading="lazy" src="images/web/clienteZelaya.jpg" alt="Detalle de madera quemada"><figcaption>Detalle de madera quemada</figcaption></figure>
+        <figure data-c="revestimiento"><img loading="lazy" src="images/web/machimbre4.jpg" alt="Cielorraso de madera en galería"><figcaption>Cielorraso de madera</figcaption></figure>
+        <figure data-c="cocina"><img loading="lazy" src="images/web/CountrySM3.jpg" alt="Interior de cajones de cocina a medida"><figcaption>Cajones y guardado interior</figcaption></figure>
       </div>
     </div>
-    <!-- Call to Action -->
-    <section class="cta-section">
-      <div class="container">
-        <div class="cta-content">
-          <a href="proyectos.html" class="btn btn-primary btn-large">
-            <i class="fas fa-arrow-right"></i> Ver Otros Trabajos
-          </a>
-        </div>
+  </section>
+  <div class="visor" id="visor"><button aria-label="Cerrar">×</button><img alt=""></div>
+
+  <section id="quien">
+    <div class="wrap quien">
+      <img src="images/web/placard.jpg" alt="Biblioteca de madera terminada en el taller" loading="lazy">
+      <div>
+        <h2>Quién hace tu mueble</h2>
+        <p>Soy Rama Minin, carpintero. Cada mueble que sale del taller lo pienso para el espacio y la familia que lo va a usar, y lo hago como si fuera para mi casa.</p>
+        <p>Trabajo cerca, en Florida Oeste, así que voy a medir, vuelvo a instalar y, si algo necesita un ajuste, estoy a mano.</p>
+        <a class="btn wa-link" href="#" target="_blank" rel="noopener">Hablá conmigo por WhatsApp</a>
       </div>
-    </section>
+    </div>
   </section>
 
-  <!-- Sección de Productos 
-  <section id="productos" class="products-section">
-    <div class="container">
-      <h2 class="section-title">Nuestros Productos</h2>
-      <div class="products">
-        <div class="product-card">
-          <img src="images/mesa.jpeg"
-            alt="Mesas" />
-          <h3>Diseña tu espacio ideal</h3>
-          <p>Crea ambientes únicos con mesas hechas a medida que se adaptan a tu estilo y necesidad</p>
-          <button class="btn">Ver Catálogo</button>
-        </div>
-        <div class="product-card">
-          <img src="images/escritorio.jpeg"
-            alt="Sillas" />
-          <h3>Siéntete cómodo y elegante</h3>
-          <p>Descubre sillas que combinan confort y diseño para acompañar tus momentos</p>
-          <button class="btn">Ver Catálogo</button>
-        </div>
-        <div class="product-card">
-          <img src="images/placard.jpeg"
-            alt="Escritorios" />
-          <h3>Escritorios</h3>
-          <p>Funcionalidad para tu espacio de trabajo</p>
-          <button class="btn">Ver Catálogo</button>
-        </div>
+  <section class="zona" id="zona">
+    <div class="wrap">
+      <h2>Trabajamos en toda zona norte</h2>
+      <p class="lead" style="color:#CFC8BC">Si estás cerca y no ves tu barrio, escribinos igual.</p>
+      <ul class="localidades">
+        <li>Vicente López</li><li>Florida</li><li>Florida Oeste</li><li>Munro</li><li>Carapachay</li><li>Villa Martelli</li><li>Olivos</li><li>La Lucila</li><li>San Isidro</li><li>Boulogne</li><li>Villa Adelina</li><li>Martínez</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="preguntas">
+    <div class="wrap">
+      <h2>Preguntas frecuentes</h2>
+      <details><summary>¿Cuánto sale un mueble a medida?</summary><p>Depende del diseño, las medidas y los materiales. Por eso vamos a medir y te pasamos un presupuesto sin cargo y sin compromiso.</p></details>
+      <details><summary>¿Cuánto tarda?</summary><p>Cada mueble es único, así que el plazo depende del proyecto. Cuando confirmamos el diseño te damos una fecha estimada y, si algo cambia, te avisamos con tiempo.</p></details>
+      <details><summary>¿Cómo se paga?</summary><p>En efectivo o por transferencia. Se seña al confirmar el diseño y el resto se paga en la instalación.</p></details>
+      <details><summary>¿Qué cubre la garantía?</summary><p>Seis meses en fabricación e instalación: puertas, cajones o estructura que se descuadren por cómo los hicimos o colocamos. No cubre golpes, humedad ni mal uso, y los herrajes tienen la garantía de su fabricante. En la Ficha Minin te dejamos todo por escrito.</p></details>
+      <details><summary>¿Trabajan con arquitectos e inmobiliarias?</summary><p>Sí. Fabricamos a partir de tus planos y te mandamos fotos en cada etapa para que sigas la obra sin pasar por el taller.</p></details>
+    </div>
+  </section>
+
+  <section class="contacto" id="contacto">
+    <div class="wrap">
+      <h2>Contanos qué necesitás</h2>
+      <p class="lead">Mandanos una foto del espacio, medidas aproximadas y tu localidad. Te respondemos a la brevedad.</p>
+      <a class="btn wa-link" href="#" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+      <div class="datos">
+        <span>WhatsApp: 11 3324-2577</span>
+        <span>Instagram: <a href="https://www.instagram.com/carpinteria.minin/" target="_blank" rel="noopener">@carpinteria.minin</a></span>
+        <span>Lunes a viernes de 9 a 18 · Sábados de 9 a 13</span>
       </div>
     </div>
-  </section> -->
+  </section>
 
-  <!-- Footer con Contacto -->
-  <footer id="contacto" class="footer">
-    <div class="contact-info">
-      <h3>Información de contacto</h3>
-      <p><strong>Dirección:</strong> Av. Cnel. Roca 7131, C1439 CABA, Buenos Aires</p>
-      <p><strong>Horario:</strong> Lunes a Sábado de 9 a 18 hs</p>
-      <div class="social-icons">
-        <a href="https://www.instagram.com/carpinteria.ch2v?igsh=cWMwdW8xMHd1OXMw" target="_blank"><i
-            class="fab fa-instagram"></i></a>
-        <a href="https://wa.me/5491171573793?text=¡Hola!%20Estoy%20interesado%20en%20los%20muebles%20de%20la%20carpintería."
-          target="_blank" rel="noopener noreferrer">
-          <i class="fab fa-whatsapp"></i>
-        </a>
-      </div>
-    </div>
+  <footer>© 2026 Carpintería Minin · Muebles a medida en zona norte</footer>
 
-    <div class="footer-bottom">
-      <p>&copy; 2025 Carpintería CH2V. Todos los derechos reservados a Atellier Tech.</p>
-    </div>
-  </footer>
-
-  <!-- Script -->
-  <script src="scripts/index.js"></script>
-
-  <!-- Botón flotante de WhatsApp -->
-  <a href="https://wa.me/5491171573793?text=¡Hola!%20Estoy%20interesado%20en%20los%20muebles%20de%20la%20carpintería."
-    class="whatsapp-float" target="_blank" rel="noopener noreferrer">
-    <i class="fab fa-whatsapp"></i>
+  <a class="wa-flotante wa-link" href="#" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm5.8 15.2c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.4c.2.2 2.4 3.6 5.7 5 2.8 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
   </a>
 
   <script>
-    window.fbAsyncInit = function () {
-      FB.init({
-        appId: '501742016299073', // ← reemplazá con tu ID real
-        cookie: true,
-        xfbml: true,
-        version: 'v18.0' // ← versión actual de la API
+    // WhatsApp con mensaje precargado
+    var wa = "https://wa.me/5491133242577?text=" + encodeURIComponent("¡Hola! Vi la web de Carpintería Minin y quiero pedir un presupuesto.");
+    document.querySelectorAll(".wa-link").forEach(function (a) { a.href = wa; });
+
+    // Filtros de la galería
+    var botones = document.querySelectorAll(".filtros button");
+    botones.forEach(function (b) {
+      b.addEventListener("click", function () {
+        botones.forEach(function (x) { x.classList.remove("activo"); });
+        b.classList.add("activo");
+        var f = b.dataset.f;
+        document.querySelectorAll(".galeria figure").forEach(function (fig) {
+          fig.classList.toggle("oculto", f !== "todos" && fig.dataset.c !== f);
+        });
       });
+    });
 
-      FB.AppEvents.logPageView();
-    };
-
-    (function (d, s, id) {
-      var js, fjs = d.getElementsByTagName(s)[0];
-      if (d.getElementById(id)) { return; }
-      js = d.createElement(s); js.id = id;
-      js.src = "https://connect.facebook.net/en_US/sdk.js";
-      fjs.parentNode.insertBefore(js, fjs);
-    }(document, 'script', 'facebook-jssdk'));
+    // Visor de fotos
+    var visor = document.getElementById("visor"), img = visor.querySelector("img");
+    document.querySelectorAll(".galeria img").forEach(function (i) {
+      i.addEventListener("click", function () { img.src = i.src; img.alt = i.alt; visor.classList.add("abierto"); });
+    });
+    visor.addEventListener("click", function (e) { if (e.target !== img) visor.classList.remove("abierto"); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") visor.classList.remove("abierto"); });
   </script>
-
-
-
 </body>
-
 </html>
